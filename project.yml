@@ -50,7 +50,11 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.zautke.mlxchat
         DEVELOPMENT_TEAM: 52AA89AC9T
-        CODE_SIGN_STYLE: Automatic
+        # Manual signing: automatic signing keeps picking the wildcard profile,
+        # which cannot carry the increased-memory-limit entitlement. The explicit
+        # "MLXChat Development" profile (created via ASC API) carries it.
+        CODE_SIGN_STYLE: Manual
+        PROVISIONING_PROFILE_SPECIFIER: MLXChat Development
         SWIFT_VERSION: "6.0"
         SWIFT_ENABLE_CXX_INTEROP: YES
         OTHER_SWIFT_FLAGS: "-cxx-interoperability-mode=default"
