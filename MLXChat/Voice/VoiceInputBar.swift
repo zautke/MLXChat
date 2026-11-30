@@ -15,6 +15,7 @@ struct VoiceInputButton: View {
                 .foregroundStyle(controller.isRecording ? .red : .primary)
         }
         .accessibilityLabel(controller.isRecording ? "Stop dictation" : "Start dictation")
+        .accessibilityIdentifier("micButton")
         .onChange(of: controller.transcript) { _, newValue in
             if controller.isRecording { text = newValue }
         }

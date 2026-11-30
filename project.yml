@@ -10,6 +10,22 @@ packages:
     path: Packages/MLXChatPackages
 
 targets:
+  MLXChatUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: MLXChatUITests
+    dependencies:
+      - target: MLXChat
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zautke.mlxchat.uitests
+        DEVELOPMENT_TEAM: 52AA89AC9T
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "6.0"
+        TEST_TARGET_NAME: MLXChat
+        GENERATE_INFOPLIST_FILE: YES
+
   MLXChat:
     type: application
     platform: iOS
@@ -40,10 +56,9 @@ targets:
           - UIInterfaceOrientationLandscapeRight
         NSMicrophoneUsageDescription: "MLXChat uses your microphone for on-device voice dictation. Your voice never leaves the device."
         NSSpeechRecognitionUsageDescription: "MLXChat transcribes your speech entirely on-device."
-        UIBackgroundModes:
-          - audio
-          - fetch
         ITSAppUsesNonExemptEncryption: false
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
         UIRequiredDeviceCapabilities:
           - arm64
     settings:

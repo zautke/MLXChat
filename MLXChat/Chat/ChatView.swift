@@ -21,7 +21,7 @@ struct ChatView: View {
                 switch viewModel.loadState {
                 case .idle, .loading, .downloading, .failed:
                     LoadingView(state: viewModel.loadState, retry: {
-                        Task { await viewModel.ensureLoaded() }
+                        Task { await viewModel.retryLoad() }
                     })
                 case .ready:
                     MessageListView(messages: viewModel.messages, streamingText: viewModel.streamingText)
@@ -48,9 +48,11 @@ struct ChatView: View {
                             .foregroundStyle(serverController.isRunning ? .green : .secondary)
                     }
                     .accessibilityLabel("Local server")
+                    .accessibilityIdentifier("serverButton")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Models", systemImage: "cpu") { showModelPicker = true }
+                        .accessibilityIdentifier("modelsButton")
                 }
             }
             .sheet(isPresented: $showModelPicker) {
@@ -77,8 +79,8 @@ private struct LoadingView: View {
             case .idle, .loading:
                 ProgressView("Loading model…")
             case .downloading(let fraction):
-                ProgressView(value: fraction) {
-                    Text("Downloading model… \(Int(fraction * 100))%")
+                ProgressView(value: min(max(fraction.isFinite ? fraction : 0, 0), 1)) {
+                    Text("Downloading model… \(Int(min(max(fraction.isFinite ? fraction : 0, 0), 1) * 100))%")
                 }
                 .padding(.horizontal, 48)
             case .failed(let message):

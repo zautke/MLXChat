@@ -17,12 +17,14 @@
 		73CB380ED1D048BDFAC5413E /* SFSpeechDictation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20E715E0B6E8B337F68DB68F /* SFSpeechDictation.swift */; };
 		86CA6A055F10225A42BBD6C5 /* ChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DEE770870AE624BF41E1E01 /* ChatViewModel.swift */; };
 		8712A4D50442349F01B4BDF9 /* ServerControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13BF03459031E4FA5D8B5C6 /* ServerControlView.swift */; };
+		9F7A6A0963F23050167605A3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C429420B65BA831606A4CC8D /* PrivacyInfo.xcprivacy */; };
 		A3A9C957A9CA7DAFE278E9C1 /* ComposerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDF35E42CA9C9606F216DF0A /* ComposerView.swift */; };
 		A6BA31681654E9524163B31D /* MLXChatServer in Frameworks */ = {isa = PBXBuildFile; productRef = 2F89512CE7D16D87F6B364E8 /* MLXChatServer */; };
 		A9BDE528EAD9A0F51E64C66C /* ServerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BF8E7632CEDB9C61AE34A17 /* ServerController.swift */; };
 		AA3DDD1C1F4CF94DA9DA0113 /* EngineStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFEA5ACE4EF66BDA36B6C6C /* EngineStore.swift */; };
 		AB8BE6C07B1C19E9E441B508 /* StatsBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 429AD0A3CDC494E20B02BA6B /* StatsBar.swift */; };
 		B1BD1974E30352A76CF06533 /* MLXChatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6563BAF173C1097287A60BE2 /* MLXChatApp.swift */; };
+		BEBACFD9A7C941EF814F84A9 /* MLXChatLiveExerciseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41ED3FC70EAD08C9789D0C02 /* MLXChatLiveExerciseTests.swift */; };
 		C3B074BC62253712D33580C2 /* SpeechAnalyzerDictation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 454DBC27C28A8732B02AF06D /* SpeechAnalyzerDictation.swift */; };
 		C5CAD9CDA1FB6232C050D88C /* MessageListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E5F90BDF0F9EBB1FFA95266 /* MessageListView.swift */; };
 		DB91E197BDF3177EC9583060 /* MLXChatEngineLlama in Frameworks */ = {isa = PBXBuildFile; productRef = 7FFC28FD2652161EA2CA314A /* MLXChatEngineLlama */; };
@@ -31,12 +33,24 @@
 		F9F3C79C1AE7C7DF1AAA62D7 /* MLXChatCore in Frameworks */ = {isa = PBXBuildFile; productRef = 37AD6BD70B4A4666673A4414 /* MLXChatCore */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		2B71B920A79A33E8612BF6B0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F019A36D364EC553A1991231 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 126DE1287B6060E8C4BD02F6;
+			remoteInfo = MLXChat;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		1BF8E7632CEDB9C61AE34A17 /* ServerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerController.swift; sourceTree = "<group>"; };
 		1DEE770870AE624BF41E1E01 /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
 		1DFEA5ACE4EF66BDA36B6C6C /* EngineStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineStore.swift; sourceTree = "<group>"; };
 		1E5F90BDF0F9EBB1FFA95266 /* MessageListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageListView.swift; sourceTree = "<group>"; };
+		204416048A6F710191FFFA0F /* MLXChatUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MLXChatUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		20E715E0B6E8B337F68DB68F /* SFSpeechDictation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SFSpeechDictation.swift; sourceTree = "<group>"; };
+		41ED3FC70EAD08C9789D0C02 /* MLXChatLiveExerciseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MLXChatLiveExerciseTests.swift; sourceTree = "<group>"; };
 		429AD0A3CDC494E20B02BA6B /* StatsBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsBar.swift; sourceTree = "<group>"; };
 		454DBC27C28A8732B02AF06D /* SpeechAnalyzerDictation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechAnalyzerDictation.swift; sourceTree = "<group>"; };
 		57F5D5AA09B5EEC6E9A1961B /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
@@ -46,6 +60,7 @@
 		A13BF03459031E4FA5D8B5C6 /* ServerControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerControlView.swift; sourceTree = "<group>"; };
 		BDF35E42CA9C9606F216DF0A /* ComposerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerView.swift; sourceTree = "<group>"; };
 		BE8FBC8724AD16976C150D1F /* Dictation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dictation.swift; sourceTree = "<group>"; };
+		C429420B65BA831606A4CC8D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		C42EE23F41304771025A3F20 /* MemoryGovernor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryGovernor.swift; sourceTree = "<group>"; };
 		C7BCB941B274695E3BF67756 /* MessageBubble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageBubble.swift; sourceTree = "<group>"; };
 		CC58317C9AEFAE8947656195 /* MLXChat.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MLXChat.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -105,6 +120,14 @@
 			path = Voice;
 			sourceTree = "<group>";
 		};
+		1AF4BEC528F0B7EE8575F9B6 /* MLXChatUITests */ = {
+			isa = PBXGroup;
+			children = (
+				41ED3FC70EAD08C9789D0C02 /* MLXChatLiveExerciseTests.swift */,
+			);
+			path = MLXChatUITests;
+			sourceTree = "<group>";
+		};
 		2728E74D3D3B4D704C8DCBA4 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
@@ -134,6 +157,7 @@
 			isa = PBXGroup;
 			children = (
 				0538036E1FBF8A316678E086 /* MLXChat */,
+				1AF4BEC528F0B7EE8575F9B6 /* MLXChatUITests */,
 				2728E74D3D3B4D704C8DCBA4 /* Packages */,
 				BE9E254E4A2CD2882FF716A1 /* Products */,
 			);
@@ -145,6 +169,7 @@
 				D8E09B529469F4291006D0CB /* Info.plist */,
 				CDCC27BF5F691506151F90C5 /* MLXChat.entitlements */,
 				6563BAF173C1097287A60BE2 /* MLXChatApp.swift */,
+				C429420B65BA831606A4CC8D /* PrivacyInfo.xcprivacy */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -153,6 +178,7 @@
 			isa = PBXGroup;
 			children = (
 				CC58317C9AEFAE8947656195 /* MLXChat.app */,
+				204416048A6F710191FFFA0F /* MLXChatUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -178,6 +204,7 @@
 			buildConfigurationList = E7690C64852EF08716D63E53 /* Build configuration list for PBXNativeTarget "MLXChat" */;
 			buildPhases = (
 				B4C81F788AD97C069B3B0523 /* Sources */,
+				C89688ECB80C7384D1F7E4C6 /* Resources */,
 				B1B1EBC5C192C8447B00C7B1 /* Frameworks */,
 			);
 			buildRules = (
@@ -196,6 +223,24 @@
 			productReference = CC58317C9AEFAE8947656195 /* MLXChat.app */;
 			productType = "com.apple.product-type.application";
 		};
+		333FCA881D4D1DDC2D176D6B /* MLXChatUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A9D880C29B36F97E311DD218 /* Build configuration list for PBXNativeTarget "MLXChatUITests" */;
+			buildPhases = (
+				D09C71C3AD1551945FC01BFF /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				968AE599DDF51EE684662D0A /* PBXTargetDependency */,
+			);
+			name = MLXChatUITests;
+			packageProductDependencies = (
+			);
+			productName = MLXChatUITests;
+			productReference = 204416048A6F710191FFFA0F /* MLXChatUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -208,6 +253,11 @@
 					126DE1287B6060E8C4BD02F6 = {
 						DevelopmentTeam = 52AA89AC9T;
 						ProvisioningStyle = Manual;
+					};
+					333FCA881D4D1DDC2D176D6B = {
+						DevelopmentTeam = 52AA89AC9T;
+						ProvisioningStyle = Automatic;
+						TestTargetID = 126DE1287B6060E8C4BD02F6;
 					};
 				};
 			};
@@ -229,9 +279,21 @@
 			projectRoot = "";
 			targets = (
 				126DE1287B6060E8C4BD02F6 /* MLXChat */,
+				333FCA881D4D1DDC2D176D6B /* MLXChatUITests */,
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C89688ECB80C7384D1F7E4C6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9F7A6A0963F23050167605A3 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		B4C81F788AD97C069B3B0523 /* Sources */ = {
@@ -258,9 +320,45 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D09C71C3AD1551945FC01BFF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BEBACFD9A7C941EF814F84A9 /* MLXChatLiveExerciseTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		968AE599DDF51EE684662D0A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 126DE1287B6060E8C4BD02F6 /* MLXChat */;
+			targetProxy = 2B71B920A79A33E8612BF6B0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		8EB8CE113C139F4792DE2636 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 52AA89AC9T;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zautke.mlxchat.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MLXChat;
+			};
+			name = Debug;
+		};
 		A6EFD1197D85718D4FAAC24D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -444,6 +542,26 @@
 			};
 			name = Debug;
 		};
+		EC71A30D1899A352CB6FDD35 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 52AA89AC9T;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zautke.mlxchat.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MLXChat;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -452,6 +570,15 @@
 			buildConfigurations = (
 				A6EFD1197D85718D4FAAC24D /* Debug */,
 				CD68D479E1D9847765E4E984 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A9D880C29B36F97E311DD218 /* Build configuration list for PBXNativeTarget "MLXChatUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8EB8CE113C139F4792DE2636 /* Debug */,
+				EC71A30D1899A352CB6FDD35 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

@@ -12,6 +12,7 @@ struct ComposerView: View {
         HStack(alignment: .bottom, spacing: 8) {
             VoiceInputButton(text: $input)
             TextField("Message", text: $input, axis: .vertical)
+                .accessibilityIdentifier("composer")
                 .lineLimit(1...6)
                 .textFieldStyle(.roundedBorder)
                 .focused($focused)
@@ -23,6 +24,7 @@ struct ComposerView: View {
                         .font(.title2)
                 }
                 .accessibilityLabel("Stop generating")
+                .accessibilityIdentifier("stopButton")
             } else {
                 Button(action: onSend) {
                     Image(systemName: "arrow.up.circle.fill")
@@ -30,6 +32,7 @@ struct ComposerView: View {
                 }
                 .disabled(input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 .accessibilityLabel("Send")
+                .accessibilityIdentifier("sendButton")
             }
         }
         .padding(.horizontal)

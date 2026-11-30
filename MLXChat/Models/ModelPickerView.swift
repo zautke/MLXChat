@@ -22,6 +22,7 @@ struct ModelPickerView: View {
                             )
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("modelRow.\(model.huggingFaceRepo)")
                     }
                 } header: {
                     Text("Switching models unloads the current one and downloads the new one if needed. Already-cached models load in seconds.")

@@ -23,7 +23,7 @@ public actor MLXEngine: LLMEngine {
 
     /// Drop the Metal buffer cache. Safe to call any time; used by the memory governor.
     public static func clearGPUCache() {
-        MLX.GPU.clearCache()
+        MLX.Memory.clearCache()
     }
 
     public init(descriptor: ModelDescriptor) {
@@ -35,7 +35,7 @@ public actor MLXEngine: LLMEngine {
         guard !isLoaded else { return }
 
         // Cap the buffer cache BEFORE the first MLX op.
-        MLX.GPU.set(cacheLimit: Self.gpuCacheLimitBytes)
+        MLX.Memory.cacheLimit = Self.gpuCacheLimitBytes
 
         // os_proc_available_memory() is iOS/tvOS only; on macOS fall back to physical memory.
         #if os(iOS) || os(tvOS) || os(visionOS)
@@ -141,6 +141,7 @@ public actor MLXEngine: LLMEngine {
             var generationStarted: ContinuousClock.Instant? = nil
 
             for await generation in stream {
+                if Task.isCancelled { break }
                 switch generation {
                 case .chunk(let text):
                     if generationStarted == nil { generationStarted = .now }

@@ -12,6 +12,7 @@ struct ServerControlView: View {
                         get: { controller.isRunning },
                         set: { _ in controller.toggle() }
                     ))
+                    .accessibilityIdentifier("serverToggle")
                     LabeledContent("Address", value: "127.0.0.1:\(controller.port)")
                 } header: {
                     Text("OpenAI-compatible API")

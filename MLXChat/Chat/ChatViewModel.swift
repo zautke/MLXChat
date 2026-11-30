@@ -15,6 +15,8 @@ final class ChatViewModel {
 
     private let store: EngineStore
     private var generationTask: Task<Void, Never>?
+    /// Monotonic run identifier — a stale generation may not touch shared state.
+    private var runID = 0
 
     init(store: EngineStore) {
         self.store = store
@@ -25,6 +27,10 @@ final class ChatViewModel {
 
     func ensureLoaded() async {
         await store.ensureLoaded()
+    }
+
+    func retryLoad() async {
+        await store.retryLoad()
     }
 
     func switchModel(to descriptor: ModelDescriptor) async {
@@ -40,50 +46,62 @@ final class ChatViewModel {
         input = ""
         isGenerating = true
         streamingText = ""
+        runID &+= 1
+        let run = runID
 
         let history = messages
         generationTask = Task { [weak self] in
             guard let self else { return }
-            await self.runGeneration(history: history)
+            await self.runGeneration(history: history, run: run)
         }
     }
 
     func cancelGeneration() {
+        runID &+= 1 // invalidate the in-flight run
         generationTask?.cancel()
         generationTask = nil
         if isGenerating {
             if !streamingText.isEmpty {
-                messages.append(.init(role: .assistant, content: streamingText + " ▌"))
+                messages.append(.init(role: .assistant, content: streamingText))
             }
             streamingText = ""
             isGenerating = false
         }
     }
 
-    private func runGeneration(history: [ChatMessage]) async {
-        defer { isGenerating = false }
-        guard let engine = await store.currentEngineIfReady() else {
-            messages.append(.init(role: .assistant, content: "⚠️ Model is not ready."))
+    private func runGeneration(history: [ChatMessage], run: Int) async {
+        defer {
+            if run == runID { isGenerating = false }
+        }
+        await store.ensureLoaded()
+        guard let engine = store.currentEngineIfReady() else {
+            if run == runID {
+                messages.append(.init(role: .assistant, content: "⚠️ Model is not ready. It may still be downloading — check the status bar."))
+            }
             return
         }
 
         do {
             for try await token in engine.stream(messages: history, options: GenerateOptions()) {
-                if Task.isCancelled { break }
+                if Task.isCancelled || run != runID { break }
                 if token.isFinal { break }
                 streamingText += token.text
             }
-            if !streamingText.isEmpty {
-                messages.append(.init(role: .assistant, content: streamingText))
-            }
-            streamingText = ""
-            stats = await engine.lastStats
-        } catch {
-            if !streamingText.isEmpty {
-                messages.append(.init(role: .assistant, content: streamingText))
+            if run == runID {
+                if !streamingText.isEmpty {
+                    messages.append(.init(role: .assistant, content: streamingText))
+                }
                 streamingText = ""
+                stats = await engine.lastStats
             }
-            messages.append(.init(role: .assistant, content: "⚠️ \(error.localizedDescription)"))
+        } catch {
+            if run == runID {
+                if !streamingText.isEmpty {
+                    messages.append(.init(role: .assistant, content: streamingText))
+                    streamingText = ""
+                }
+                messages.append(.init(role: .assistant, content: "⚠️ \(error.localizedDescription)"))
+            }
         }
     }
 }

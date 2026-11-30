@@ -10,6 +10,26 @@ public actor LlamaEngine: LLMEngine {
     public private(set) var lastStats: EngineStats?
 
     private var session: LLMSession?
+    private var generationActive = false
+    private var generationWaiters: [CheckedContinuation<Void, Never>] = []
+
+    /// Serialize generation: the underlying llama.cpp context is not safe for
+    /// concurrent decode, and the shared `session` is mutated per request.
+    private func acquireGeneration() async {
+        if !generationActive {
+            generationActive = true
+            return
+        }
+        await withCheckedContinuation { generationWaiters.append($0) }
+    }
+
+    private func releaseGeneration() {
+        if generationWaiters.isEmpty {
+            generationActive = false
+        } else {
+            generationWaiters.removeFirst().resume()
+        }
+    }
 
     public init(descriptor: ModelDescriptor) {
         precondition(descriptor.backend == .llamaCpp, "LlamaEngine requires .llamaCpp backend")
@@ -22,6 +42,14 @@ public actor LlamaEngine: LLMEngine {
         guard let filename = descriptor.filename else {
             throw EngineError.modelLoadFailed(underlying: "missing GGUF filename")
         }
+
+        #if os(iOS) || os(tvOS) || os(visionOS)
+        let available = UInt64(os_proc_available_memory())
+        let required = UInt64(Double(descriptor.approximateBytesOnDisk) * 1.4)
+        guard available >= required else {
+            throw EngineError.insufficientMemory(availableBytes: available, requiredBytes: required)
+        }
+        #endif
 
         let model = LLMSession.DownloadModel.llama(
             id: descriptor.huggingFaceRepo,
@@ -86,6 +114,8 @@ public actor LlamaEngine: LLMEngine {
         continuation: AsyncThrowingStream<GenerationToken, Error>.Continuation
     ) async throws {
         guard let session else { throw EngineError.modelNotLoaded }
+        await acquireGeneration()
+        defer { releaseGeneration() }
 
         // History goes into the session; the final user turn is the prompt.
         let history = messages.dropLast()
@@ -95,6 +125,7 @@ public actor LlamaEngine: LLMEngine {
         var index = 0
         let start = ContinuousClock.now
         for try await chunk in session.streamResponse(to: prompt) {
+            if Task.isCancelled { break }
             continuation.yield(GenerationToken(text: chunk, tokenIndex: index, isFinal: false))
             index += 1
         }
