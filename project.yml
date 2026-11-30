@@ -1,0 +1,85 @@
+name: MLXChat
+options:
+  bundleIdPrefix: com.zautke
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+
+packages:
+  MLXChatPackages:
+    path: Packages/MLXChatPackages
+
+targets:
+  MLXChatUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: MLXChatUITests
+    dependencies:
+      - target: MLXChat
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zautke.mlxchat.uitests
+        DEVELOPMENT_TEAM: 52AA89AC9T
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "6.0"
+        TEST_TARGET_NAME: MLXChat
+        GENERATE_INFOPLIST_FILE: YES
+
+  MLXChat:
+    type: application
+    platform: iOS
+    sources:
+      - path: MLXChat
+    dependencies:
+      - package: MLXChatPackages
+        product: MLXChatCore
+      - package: MLXChatPackages
+        product: MLXChatEngineMLX
+      - package: MLXChatPackages
+        product: MLXChatEngineLlama
+      - package: MLXChatPackages
+        product: MLXChatServer
+      - package: MLXChatPackages
+        product: MLXChatRAG
+    entitlements:
+      path: MLXChat/App/MLXChat.entitlements
+    info:
+      path: MLXChat/App/Info.plist
+      properties:
+        CFBundleDisplayName: MLXChat
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSMicrophoneUsageDescription: "MLXChat uses your microphone for on-device voice dictation. Your voice never leaves the device."
+        NSSpeechRecognitionUsageDescription: "MLXChat transcribes your speech entirely on-device."
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        UIRequiredDeviceCapabilities:
+          - arm64
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zautke.mlxchat
+        DEVELOPMENT_TEAM: 52AA89AC9T
+        # Manual signing: automatic signing keeps picking the wildcard profile,
+        # which cannot carry the increased-memory-limit entitlement. The explicit
+        # "MLXChat Development" profile (created via ASC API) carries it.
+        CODE_SIGN_STYLE: Manual
+        PROVISIONING_PROFILE_SPECIFIER: MLXChat Development
+        SWIFT_VERSION: "6.0"
+        SWIFT_ENABLE_CXX_INTEROP: YES
+        OTHER_SWIFT_FLAGS: "-cxx-interoperability-mode=default"
+        CLANG_CXX_LANGUAGE_STANDARD: gnu++17
+        SWIFT_STRICT_CONCURRENCY: complete
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        TARGETED_DEVICE_FAMILY: "2"
+        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: arm64 x86_64
+        GENERATE_INFOPLIST_FILE: NO
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
